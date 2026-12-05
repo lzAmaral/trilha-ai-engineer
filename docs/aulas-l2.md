@@ -1,6 +1,6 @@
 # Aulas do L2 · Trabalhando com APIs de LLM
 
-Especificação das 12 aulas do L2 (issue #3). A receita de produção é a mesma do L1 e do L0 (veja `docs/aulas-pendentes.md` › "Como produzir uma aula").
+Especificação das 12 aulas do L2 (issue #3). As 01–07 foram produzidas em 25/11/2026 e as 08–12 em 05/12/2026. A receita de produção é a mesma do L1 e do L0 (veja `docs/aulas-pendentes.md` › "Como produzir uma aula").
 
 | Item | Valor |
 |---|---|
