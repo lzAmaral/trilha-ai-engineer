@@ -192,7 +192,7 @@ Igual à do L2 e do L3: `uv` com venv na pasta da aula, SDK `openai` para chat e
   - contexto fraco e o efeito do k: poucos pedaços perdem a evidência, muitos diluem e custam.
 - **Objetivo:** o aluno constrói um RAG em poucas dezenas de linhas, sem framework, e escolhe o k medindo acerto e tokens.
 - **Dados reais:**
-  - o RAG da loja com os pedaços padrão, a busca híbrida da aula 06 e o Qwen 1.5B;
+  - o RAG da loja com os pedaços padrão, a busca densa com `e5-small` e o Qwen 1.5B (a aula 06 mediu que a híbrida com RRF não ganhou do denso neste corpus: 34,8 contra 39,3 de 52);
   - acerto da resposta com k = 1, 3, 5 e 10, separado do recall da busca, com tokens por pergunta;
   - o prompt ancorado vs um prompt sem a instrução de ancoragem;
   - **saída para o nível:** o pipeline que vira a base das aulas 10–15.
