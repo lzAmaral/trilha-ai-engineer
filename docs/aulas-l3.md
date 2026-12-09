@@ -1,6 +1,6 @@
 # Aulas do L3 · Engenharia de prompt
 
-Especificação das 9 aulas do L3 (issue #4). A receita de produção é a mesma do L2 (veja `docs/aulas-pendentes.md` › "Como produzir uma aula" e `docs/aulas-l2.md`).
+Especificação das 9 aulas do L3 (issue #4). As 9 foram produzidas entre 08 e 09/12/2026. A receita de produção é a mesma do L2 (veja `docs/aulas-pendentes.md` › "Como produzir uma aula" e `docs/aulas-l2.md`).
 
 | Item | Valor |
 |---|---|
