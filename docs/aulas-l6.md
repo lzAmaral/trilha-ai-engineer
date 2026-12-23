@@ -1,0 +1,186 @@
+# Aulas do L6 · Engenharia de contexto
+
+Especificação das 9 aulas do L6 (issue #7), escrita em 23/12/2026. A receita de produção é a mesma dos níveis anteriores (veja `docs/aulas-pendentes.md` › "Como produzir uma aula"). As regras do modelo, de honestidade e de infra são as de `docs/aulas-l5.md`.
+
+| Item | Valor |
+|---|---|
+| Título no player | `title: 'L6 · Engenharia de contexto'` |
+| Pasta de trabalho | `~/ai-engineer-aulas-work/l6-NN-<slug>/` |
+| Saída | `static/aulas/l6/NN-<slug>.html` |
+| Portas | `86NN` |
+
+O nível começa depois da L5·02, que grava o loop de base, e usa o modelo escolhido na sonda do L5.
+
+## Regras próprias do L6
+
+- **O teto das aulas é um orçamento nosso.** Para o contexto encher numa tarefa curta, as aulas fixam um orçamento menor que a janela do modelo (ponto de partida: 8.000 tokens). A tela diz sempre os dois números: o orçamento da aula e a janela real do modelo.
+- **Separar três coisas em cada placar:** se a informação estava no contexto, se o modelo a usou e quanto custou em tokens.
+- **Dado exato se confere com código.** Número de pedido, valor, tamanho e data são comparados campo a campo com o original, nunca "parece certo".
+- **Efeito de tamanho pede controle.** Ao medir contexto longo, a pergunta e a evidência são as mesmas; muda só o que está em volta.
+
+## Caso que atravessa o nível: o fechamento do mês
+
+O agente de pós-venda do L5 recebe uma tarefa longa: **fechar o mês das trocas**. Ele lê 60 ocorrências (mensagens de clientes, pedidos e trocas), confere cada uma com a política, anota o que decidiu e entrega um relatório com totais. São centenas de resultados de ferramentas, muito mais do que cabe no orçamento.
+
+**Ambiente compartilhado:** `~/ai-engineer-aulas-work/_l6-fechamento/`, criado sobre `_l5-loja/`. As aulas o copiam e nunca o alteram.
+
+- `ocorrencias.jsonl`: 60 ocorrências com a decisão correta de cada uma e os dados exatos.
+- `gabarito.json`: os totais do relatório, calculados por código.
+- `conferir.py`: compara o relatório e as anotações do agente com o gabarito, campo a campo.
+- Uma instrução dada só no começo (por exemplo, "trocas acima de R$ 200,00 vão para revisão manual") mede o que se perde quando o contexto é cortado.
+
+## Cores dos diagramas no L6
+
+| Cor | Uso no L6 |
+|---|---|
+| Caixa escura | O modelo |
+| Azul | O que está dentro do contexto agora |
+| Laranja | A parte do contexto em foco |
+| Cinza | O que foi cortado, resumido ou está guardado fora |
+| Verde e vermelho | Só no feedback das práticas |
+
+---
+
+## L6 · Aula 01 · A janela de contexto como recurso (`contexto-recurso`)
+
+- **Conteúdo:**
+  - o contexto como orçamento: quem ocupa (system, ferramentas, histórico, resultados, resposta) e quanto;
+  - context rot: a qualidade cai antes de a janela encher;
+  - distribuir o orçamento, com reserva para a resposta e para o próximo resultado.
+- **Objetivo:** o aluno mede quem ocupa o contexto de um agente, reconhece a queda de qualidade e define um orçamento por parte.
+- **Dados reais:**
+  - o contexto do agente do L5 passo a passo, parte por parte, até estourar o orçamento;
+  - o acerto da mesma pergunta com cada vez mais texto em volta, com a evidência presente em todos os casos;
+  - o orçamento proposto e o que sobra em cada passo.
+- **Fontes:** Anthropic ("Effective context engineering for AI agents"); Chroma ("Context Rot"); L1·08.
+- **Ganchos:** L1·08 (orçar uma chamada; aqui é um loop que cresce), L5·11, aula 02.
+
+## L6 · Aula 02 · Seleção e montagem de contexto (`selecao`)
+
+- **Conteúdo:**
+  - sempre presente, buscado na hora ou excluído;
+  - prioridade e ordem: o que fica quando não cabe tudo;
+  - cortar o que envelheceu: o estoque de 20 passos atrás já não vale.
+- **Objetivo:** o aluno escreve um montador de contexto com prioridades e regra de validade, e explica cada exclusão.
+- **Dados reais:**
+  - o montador em código, com o registro do que entrou, do que saiu e por quê;
+  - tudo dentro vs montado: tarefas certas e tokens nas mesmas ocorrências;
+  - uma decisão errada causada por um dado velho que ficou no contexto.
+- **Fontes:** Anthropic (context engineering); docs de context editing da Anthropic (citadas); L4·09 (o efeito do k).
+- **Ganchos:** L3·01 (partes do prompt), L4·09, aula 03.
+
+## L6 · Aula 03 · Compressão e compactação (`compressao`)
+
+- **Conteúdo:**
+  - resumir o histórico quando o orçamento aperta: quando disparar e o que manter inteiro;
+  - compactar saídas de ferramentas: guardar os campos usados e uma referência para o resto;
+  - preservar dados exatos: ids, valores e regras saem do resumo e vão para uma estrutura.
+- **Objetivo:** o aluno compacta um histórico sem perder ids, valores nem a instrução do começo, e confere isso com código.
+- **Dados reais:**
+  - resumo livre vs resumo com campos obrigatórios: quantos dados exatos sobrevivem de N, conferidos um a um;
+  - saída de ferramenta inteira vs compactada: tokens e acerto;
+  - a instrução do começo depois de uma, duas e três compactações.
+- **Fontes:** Anthropic (compaction, citado); docs do LangGraph (summarization); Jiang et al. 2023 (LLMLingua, citado).
+- **Ganchos:** L5·05 (resumir e cortar), aula 04.
+
+## L6 · Aula 04 · Memória e estado fora do contexto (`memoria-estado`)
+
+- **Conteúdo:**
+  - scratchpads e arquivos: escrever fora e ler de volta só o necessário;
+  - agentes que tomam notas: o que anotar, em que formato e quando reler;
+  - estado estruturado (banco, JSON) vs notas em texto.
+- **Objetivo:** o aluno dá ao agente um arquivo de notas e um estado estruturado, e decide o que vai em cada um.
+- **Dados reais:**
+  - 20 ocorrências só com histórico vs com notas: decisões certas e tokens;
+  - o arquivo de notas real que o agente escreveu, com os erros dele;
+  - a soma dos valores feita pelo modelo a partir das notas vs feita por código a partir do estado.
+- **Fontes:** Anthropic (memory tool e note-taking, citados); Manus ("Context engineering for AI agents"); Packer et al. 2023 (MemGPT).
+- **Ganchos:** L5·05, aula 08, aula 09.
+
+## L6 · Aula 05 · Estratégias para contexto longo (`longo-contexto`)
+
+- **Conteúdo:**
+  - encher a janela vs buscar vs resumir;
+  - lost in the middle: a posição da evidência muda o resultado;
+  - escolher pela pergunta: um fato pontual, vários fatos ou uma visão do todo.
+- **Objetivo:** o aluno escolhe a estratégia pelo tipo de pergunta e posiciona a evidência onde o modelo a usa.
+- **Dados reais:**
+  - as três estratégias nas mesmas perguntas de três tipos: acerto, tokens e tempo;
+  - a mesma evidência no começo, no meio e no fim, com várias perguntas por posição. Se a curva em U não aparecer no modelo da aula, a tela mostra o que apareceu.
+- **Fontes:** Liu et al. 2023 (Lost in the Middle); Hsieh et al. 2024 (RULER); dicas de contexto longo da Anthropic (citadas).
+- **Ganchos:** L1·08 (agulha no palheiro; não repetir a demonstração), L4·08 e L4·09, aula 03.
+
+## L6 · Aula 06 · Contexto das ferramentas (`contexto-ferramentas`)
+
+- **Conteúdo:**
+  - definições de ferramentas disputam espaço com a tarefa em toda chamada;
+  - expor só o relevante: por etapa, por roteador ou por busca de ferramentas;
+  - filtrar as saídas antes de elas entrarem no contexto.
+- **Objetivo:** o aluno mede o peso das definições, expõe um subconjunto por etapa e filtra a saída no código.
+- **Dados reais:**
+  - tokens e escolha certa com 6, 15 e 40 ferramentas (as extras são plausíveis para uma loja, vindas de servidores MCP inventados na aula);
+  - um seletor de ferramentas por embeddings: a ferramenta certa ficou na lista?
+  - a saída inteira vs filtrada em código.
+- **Fontes:** Anthropic (tool search e "Code execution with MCP", citados); Patil et al. (Berkeley Function Calling Leaderboard); L5·04.
+- **Ganchos:** L2·06, L4·04 (busca semântica), L5·03 e L5·04.
+
+## L6 · Aula 07 · Cache de contexto e eficiência (`cache`)
+
+- **Conteúdo:**
+  - o que o cache guarda: o prefixo já processado (KV);
+  - contexto estável vs variável: um byte diferente no começo perde tudo o que vem depois;
+  - num agente, acrescentar no fim preserva o cache; compactar e trocar ferramentas o quebra;
+  - medir acertos de cache.
+- **Objetivo:** o aluno organiza o contexto de um agente para acertar o cache, mede a taxa de acerto e pesa a compactação contra o cache perdido.
+- **Dados reais:**
+  - reaproveitamento de prefixo **executado de verdade** no modelo local, com tokens reaproveitados e tempo até o primeiro token, com e sem cache. Na L3·07 o cache foi só citado;
+  - um relógio no começo do system prompt zerando os acertos, e o conserto;
+  - a execução do fechamento só acrescentando vs compactando: tokens reprocessados.
+- **Honestidade:** preço e regras de cache dos provedores são citados da documentação do dia. O custo é estimativa.
+- **Fontes:** docs de prompt caching da Anthropic e da OpenAI; Manus (KV-cache hit rate); L1·05 (KV cache).
+- **Ganchos:** L1·05, L3·07, aulas 02 e 03.
+
+## L6 · Aula 08 · Harness engineering (`harness`)
+
+- **Conteúdo:**
+  - o harness é tudo o que não é o modelo: loop, system prompt, ferramentas, estado e permissões;
+  - trabalhar em várias janelas: encerrar uma e começar outra com o que importa;
+  - AGENTS.md: as regras do projeto num arquivo que o agente lê;
+  - subagentes: gastar contexto em outra janela e trazer só a conclusão.
+- **Objetivo:** o aluno desenha o harness do próprio agente em cinco partes e escreve o que uma janela deixa para a próxima.
+- **Dados reais:**
+  - o fechamento em três janelas com arquivo de progresso vs sem ele: ocorrências repetidas e puladas;
+  - um subagente que lê um pedido longo e devolve três linhas: tokens na janela principal;
+  - o mesmo modelo em dois harnesses: ocorrências certas.
+- **Fontes:** Anthropic ("Effective harnesses for long-running agents"); agents.md; docs do Claude Code (memória e subagentes).
+- **Ganchos:** L0·06 (dev com IA), L5·06 e L5·08, aula 09.
+
+## L6 · Aula 09 · Projeto: agente de longo horizonte com contexto gerenciado (`projeto`)
+
+- **Formato:** projeto guiado, como a L5·11. Termina com a especificação, os critérios de pronto e o plano para o aluno fazer o dele.
+- **Conteúdo:**
+  - as 60 ocorrências do fechamento com o agente ingênuo e com o gerenciado;
+  - orçamento explícito, compactação e dados guardados fora;
+  - arquivo de progresso, retomada e limites;
+  - **uma falha de IA documentada**, registrada e tratada.
+- **Objetivo:** o aluno sai com o método: orçamento, montador, compactação conferida, estado fora do contexto e uma comparação justa entre as duas versões.
+- **Dados reais:**
+  - ingênuo vs gerenciado: decisões certas, campos exatos, totais do relatório, tokens e o passo em que o ingênuo quebra;
+  - o tamanho do contexto ao longo da execução, nas duas versões;
+  - a retomada depois de uma queda no meio.
+- **Fontes:** as das aulas 01–08.
+- **Ganchos:** recapitula o L6 e abre o L7 (evals).
+
+---
+
+## Ordem de produção
+
+O ambiente `_l6-fechamento/` vem primeiro. Depois, no máximo 2 agentes por vez:
+
+| Onda | Aulas |
+|---|---|
+| 1 | 01 e 06 |
+| 2 | 02 e 07 |
+| 3 | 03 e 05 |
+| 4 | 04 e 08 |
+| 5 | 09 |
