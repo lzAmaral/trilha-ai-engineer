@@ -125,7 +125,7 @@ Igual à do L4: `uv` com venv na pasta da aula, SDK `openai`, no máximo uma ins
   - permissões e servidores não confiáveis: a descrição da ferramenta também é texto que entra no contexto.
 - **Objetivo:** o aluno expõe as ferramentas da loja num servidor MCP, liga o agente a ele e decide o que um servidor desconhecido pode fazer.
 - **Dados reais:**
-  - um servidor MCP da loja com o SDK oficial em Python e as mensagens JSON-RPC cruas de `initialize`, `tools/list` e `tools/call`;
+  - um servidor MCP da loja com o SDK oficial em Python e as mensagens JSON-RPC cruas de `server/discover`, `tools/list` e `tools/call`. A versão 2026-07-28 tirou o aperto de mão `initialize`; a aula mostra o antigo ao lado, porque muito tutorial ainda usa;
   - o agente da aula 02 usando o servidor sem mudar o loop;
   - um servidor de teste, escrito na própria aula, com uma instrução escondida na descrição da ferramenta, e a barreira no host. Só contra o modelo local, uma carga só, sem técnica de evasão.
 - **Fontes:** especificação oficial do MCP (versão do dia); SDK oficial em Python; a página de segurança da especificação.
