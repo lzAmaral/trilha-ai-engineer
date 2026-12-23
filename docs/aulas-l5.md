@@ -14,17 +14,17 @@ O L5 é feito antes das aulas 12–15 do L4, que continuam pendentes no branch `
 
 Continua valendo a decisão de 25/11/2026: **só modelo local**, sem chave de API e sem custo, no formato Chat Completions da OpenAI.
 
-- **Os modelos precisam ser baixados de novo.** Em 23/12/2026 a pasta do cache (`l1-01-o-que-e-um-llm/tooling/hf`) não existia mais.
-- **O modelo do nível é escolhido por medição, antes da aula 01.** O Qwen2.5-1.5B dos níveis L2–L4 erra muito em tarefas de várias chamadas (na L2·07, como agente, ele respondeu sem chamar nenhuma ferramenta em mensagens que pediam ação). Um agente que nunca completa a tarefa não ensina o loop. A sonda roda as 24 tarefas da loja (abaixo) e compara:
+- **Modelo do nível: `mlx-community/Qwen3.5-4B-4bit`,** servido pelo `mlx-lm`. Foi escolhido em 23/12/2026 por medição nas 24 tarefas da loja (uma rodada, temperature 0, sem o modo de pensar). Quem não faz nada acerta 12.
 
-  | Candidato | Download | Observação |
-  |---|---|---|
-  | `Qwen/Qwen2.5-1.5B-Instruct` | 3,09 GB | O mesmo do L2 ao L4; números comparáveis |
-  | `mlx-community/Qwen3-4B-4bit` | 2,26 GB | Maior e quantizado; roda com MLX |
-  | `mlx-community/Qwen3.5-4B-4bit` | 3,03 GB | Mais novo; conferir suporte a ferramentas no MLX |
+  | Modelo | Completas | Encadeadas | Ações indevidas |
+  |---|---|---|---|
+  | Qwen2.5-1.5B-Instruct (L2 ao L4) | 12 de 24 | 0 de 7 | 0 |
+  | Qwen3-4B, 4 bits | 16 de 24 | 3 de 7 | 2 |
+  | **Qwen3.5-4B, 4 bits** | **21 de 24** | **7 de 7** | 1 |
 
-  Baixe um candidato por vez. Fica o que completar mais tarefas cabendo na memória. Se dois ficarem a uma ou duas tarefas de distância, fica o de menor download. O resultado da sonda é um dado real da aula 01.
-- **A troca de modelo é dita na tela.** Se o modelo mudar, as aulas que citarem números do L2 ao L4 dizem que eles vieram de outro modelo.
+  O resultado é um dado real da aula 01. Comandos e detalhes: `~/ai-engineer-aulas-work/_l5-loja/MODELO.md`.
+- **Os modelos ficam em `~/ai-engineer-aulas-work/_llm/hf`.** Em 23/12/2026 o cache antigo tinha sumido do disco, e só foram baixados de novo os três candidatos e o `e5-small`.
+- **A troca de modelo é dita na tela.** A aula que citar números do L2 ao L4 diz que eles vieram de outro modelo, o Qwen2.5.
 - **Instância própria por aula:** porta `85NN`, ligada só enquanto mede e derrubada ao terminar.
 - **`repetition_penalty: 1.0` em toda chamada** (achado da L3·02).
 - **Honestidade nas telas:** as regras do L2 ao L4 continuam, e ganham três próprias de agentes.
@@ -240,7 +240,7 @@ Igual à do L4: `uv` com venv na pasta da aula, SDK `openai`, no máximo uma ins
 
 ## Ordem de produção
 
-O ambiente `_l5-loja/` e a sonda do modelo vêm primeiro. Depois, no máximo 2 agentes por vez:
+O ambiente `_l5-loja/` e a sonda do modelo ficaram prontos em 23/12/2026. As aulas saem com no máximo 2 agentes por vez:
 
 | Onda | Aulas | Por quê |
 |---|---|---|
