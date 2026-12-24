@@ -42,6 +42,10 @@ O agente de pós-venda do L5 recebe uma tarefa longa: **fechar o mês das trocas
 - **Dado velho precisa sair e deixar aviso (aula 02).** Em 12 trocas com o estoque mudado: só a leitura velha, 0 certas; tirando sem avisar, 7, sem nenhuma consulta nova; tirando com um aviso na última mensagem, 12, com 11 consultas novas. No acerto, 12 contra 7 ainda pode ser sorte. O aviso no lugar antigo não bastou num piloto de 8.
 - **Selecionar tem limite (aula 02).** Num mês simulado de 60, na ocorrência 30 até as gravações deixam de caber em 6.200 tokens. É a entrada da aula 03.
 - **Trocar a lista de ferramentas custa caro (gancho da 07).** Uma troca no fim da conversa perdeu o cache, e aquela chamada levou 88 dos 349 s.
+- **Só um começo idêntico é reaproveitado (aula 07).** Com a hora na primeira linha das regras, 0% de acerto do cache e 207 s de espera somada em cinco ocorrências; no resultado da ferramenta, 94,4% e 11 s, com decisões empatadas (15 e 14 de 15).
+- **Hora no fim, reescrita a cada chamada, estragou as decisões (aula 07).** O modelo passou a data de hoje em todas as consultas e recusou as cinco: 6 de 15. Não estava previsto.
+- **Compactar no teto não compensou no total (aula 07).** Leu 44% menos e a conta do cache bateu, mas o modelo escreveu 28% mais depois do resumo: 381 s contra 326 s de só acrescentar. Compactar a cada ocorrência levou 420 s. Só acrescentar acertou 20 de 20, e as duas que compactam, 19: cabe na sorte.
+- **Guardar 2 começos não basta (aula 07).** As regras e o pedido ocupam os lugares, e a conversa nunca fica. Com 4, a sobra de outra versão ainda fez a última chamada esperar 58 s em vez de 3. Quem comparar segundos precisa de um servidor só para cada versão.
 - **O orçamento de 8.000 tokens estoura na 7ª ocorrência.** A perda aparece quando é preciso cortar: a regra do mês, os totais e o ponto em que o agente parou.
 
 ## Cores dos diagramas no L6
