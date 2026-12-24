@@ -29,6 +29,13 @@ O agente de pós-venda do L5 recebe uma tarefa longa: **fechar o mês das trocas
 - `conferir.py`: compara o relatório e as anotações do agente com o gabarito, campo a campo.
 - Uma instrução dada só no começo (por exemplo, "trocas acima de R$ 200,00 vão para revisão manual") mede o que se perde quando o contexto é cortado.
 
+**O que o ensaio com o modelo mostrou (24/12/2026):**
+
+- **O controle.** Sozinha, com contexto mínimo, cada ocorrência sai certa em cerca de 9 de cada 10 casos. Para isso, o agente escreve a conferência antes de gravar; sem ela, acertava menos da metade.
+- **Crescer não bastou para piorar.** Em sequência, 20 de 20 decisões certas, com o contexto chegando a 21.709 tokens. As aulas não podem prometer que "contexto cheio erra mais" nesta tarefa. Onde a queda aparecer, ela é medida; onde não aparecer, a tela diz.
+- **O que o tamanho cobra, de verdade:** 704.328 tokens lidos nas 20 ocorrências, quase 11 minutos e um relatório com a soma errada por R$ 9,00.
+- **O orçamento de 8.000 tokens estoura na 7ª ocorrência.** A perda aparece quando é preciso cortar: a regra do mês, os totais e o ponto em que o agente parou.
+
 ## Cores dos diagramas no L6
 
 | Cor | Uso no L6 |
@@ -50,7 +57,7 @@ O agente de pós-venda do L5 recebe uma tarefa longa: **fechar o mês das trocas
 - **Objetivo:** o aluno mede quem ocupa o contexto de um agente, reconhece a queda de qualidade e define um orçamento por parte.
 - **Dados reais:**
   - o contexto do agente do L5 passo a passo, parte por parte, até estourar o orçamento;
-  - o acerto da mesma pergunta com cada vez mais texto em volta, com a evidência presente em todos os casos;
+  - o acerto da mesma pergunta com cada vez mais texto em volta, com a evidência presente em todos os casos. As decisões do fechamento não caíram até 21.709 tokens: a pergunta precisa ser outra (contar, somar, achar entre parecidas), e o resultado que sair é o que vai para a tela;
   - o orçamento proposto e o que sobra em cada passo.
 - **Fontes:** Anthropic ("Effective context engineering for AI agents"); Chroma ("Context Rot"); L1·08.
 - **Ganchos:** L1·08 (orçar uma chamada; aqui é um loop que cresce), L5·11, aula 02.
