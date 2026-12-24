@@ -31,8 +31,9 @@ O agente de pós-venda do L5 recebe uma tarefa longa: **fechar o mês das trocas
 
 **O que o ensaio com o modelo mostrou (24/12/2026):**
 
-- **O controle.** Sozinha, com contexto mínimo, cada ocorrência sai certa em cerca de 9 de cada 10 casos. Para isso, o agente escreve a conferência antes de gravar; sem ela, acertava menos da metade.
+- **O controle.** Sozinha, com contexto mínimo, cada ocorrência sai certa em cerca de 9 de cada 10 casos. A primeira versão das instruções acertava menos da metade; duas mudanças entraram juntas, a regra do mês reescrita e a conferência escrita antes de gravar, e não sabemos quanto cada uma ajuda sozinha.
 - **Crescer não bastou para piorar.** Em sequência, 20 de 20 decisões certas, com o contexto chegando a 21.709 tokens. As aulas não podem prometer que "contexto cheio erra mais" nesta tarefa. Onde a queda aparecer, ela é medida; onde não aparecer, a tela diz.
+- **Onde a queda apareceu (aula 01).** Em perguntas sobre um registro longo, com a mesma evidência e só o entorno crescendo de mil para 24 mil tokens, em 32: achar um pedido foi de 31 para 10, copiar as linhas certas de 26 para 15 e somar de 25 para 11. Achar só caiu com linhas parecidas em volta (29 com texto de outro assunto). São 4 registros, uma execução, este modelo.
 - **O que o tamanho cobra, de verdade:** 704.328 tokens lidos nas 20 ocorrências, quase 11 minutos e um relatório com a soma errada por R$ 9,00.
 - **O orçamento de 8.000 tokens estoura na 7ª ocorrência.** A perda aparece quando é preciso cortar: a regra do mês, os totais e o ponto em que o agente parou.
 
