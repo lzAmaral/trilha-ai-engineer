@@ -34,7 +34,10 @@ O agente de pós-venda do L5 recebe uma tarefa longa: **fechar o mês das trocas
 - **O controle.** Sozinha, com contexto mínimo, cada ocorrência sai certa em cerca de 9 de cada 10 casos. A primeira versão das instruções acertava menos da metade; duas mudanças entraram juntas, a regra do mês reescrita e a conferência escrita antes de gravar, e não sabemos quanto cada uma ajuda sozinha.
 - **Crescer não bastou para piorar.** Em sequência, 20 de 20 decisões certas, com o contexto chegando a 21.709 tokens. As aulas não podem prometer que "contexto cheio erra mais" nesta tarefa. Onde a queda aparecer, ela é medida; onde não aparecer, a tela diz.
 - **Onde a queda apareceu (aula 01).** Em perguntas sobre um registro longo, com a mesma evidência e só o entorno crescendo de mil para 24 mil tokens, em 32: achar um pedido foi de 31 para 10, copiar as linhas certas de 26 para 15 e somar de 25 para 11. Achar só caiu com linhas parecidas em volta (29 com texto de outro assunto). São 4 registros, uma execução, este modelo.
-- **O que o tamanho cobra, de verdade:** 704.328 tokens lidos nas 20 ocorrências, quase 11 minutos e um relatório com a soma errada por R$ 9,00.
+- **O que o tamanho cobra, de verdade:** 704.328 tokens lidos nas 20 ocorrências e um relatório com a soma errada por R$ 9,00. O tempo depende do servidor: quase 11 minutos no ensaio, 6,6 na repetição da aula 06. Só compare segundos medidos na mesma instância.
+- **Mais ferramentas não pioraram a escolha (aula 06).** 180 de 180 certas com 6, com 15 e com 40, em três posições. A prova era fácil: uma linha, um assunto, até 40. O argumento virou custo: 1.013 → 5.159 tokens de definições e 5,3 → 26,9 s de primeira leitura. Com as 40, o fechamento leu 1.012.457 tokens; com lista por etapa e resposta filtrada, 425.880, com as mesmas 20 certas.
+- **A busca de ferramentas erra justo a que grava (aula 06).** Mostrando 5, a certa entrou em 47 de 60, e `registrar_decisao` em 1 de 10. Sem a certa na lista, o modelo quase nunca avisa.
+- **Trocar a lista de ferramentas custa caro (gancho da 07).** Uma troca no fim da conversa perdeu o cache, e aquela chamada levou 88 dos 349 s.
 - **O orçamento de 8.000 tokens estoura na 7ª ocorrência.** A perda aparece quando é preciso cortar: a regra do mês, os totais e o ponto em que o agente parou.
 
 ## Cores dos diagramas no L6
