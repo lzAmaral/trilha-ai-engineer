@@ -46,6 +46,11 @@ O agente de pós-venda do L5 recebe uma tarefa longa: **fechar o mês das trocas
 - **Hora no fim, reescrita a cada chamada, estragou as decisões (aula 07).** O modelo passou a data de hoje em todas as consultas e recusou as cinco: 6 de 15. Não estava previsto.
 - **Compactar no teto não compensou no total (aula 07).** Leu 44% menos e a conta do cache bateu, mas o modelo escreveu 28% mais depois do resumo: 381 s contra 326 s de só acrescentar. Compactar a cada ocorrência levou 420 s. Só acrescentar acertou 20 de 20, e as duas que compactam, 19: cabe na sorte.
 - **Guardar 2 começos não basta (aula 07).** As regras e o pedido ocupam os lugares, e a conversa nunca fica. Com 4, a sobra de outra versão ainda fez a última chamada esperar 58 s em vez de 3. Quem comparar segundos precisa de um servidor só para cada versão.
+- **Pedir campos no resumo não guardou mais (aula 03).** No 3º corte, os campos guardaram mais em 7 conversas e o livre em 5 (p = 0,77). Depois do 1º corte, com campos este modelo listou só as ocorrências novas, e não dava mais para fechar o relatório em nenhuma das 12 conversas; com o livre, em 7 no 2º corte e em 1 no 3º. O limite de 1.200 tokens parou 9 resumos livres no 2º corte e 4 no 3º; só os 4 foram refeitos.
+- **Frase curta, os campos copiam (aula 03).** A regra do mês chegou igual em 30 de 36 resumos com campos e em nenhum livre. As decisões quase não mudaram: 36 e 33 de 36.
+- **Referência sem a lista do que saiu não serve (aula 03).** Sem o campo do prazo, só com a referência, o modelo não abriu nenhuma resposta inteira e errou as 12. Com a lista, abriu as 12 e acertou 10, como com a resposta inteira.
+- **Totais prontos na tabela não consertaram a soma (aula 03).** 5 de 12, igual às gravações soltas. Com os totais em dia, 9 de 12, que ainda cabe na sorte (p = 0,22). Com o contexto curto, às vezes ele foi ler a ocorrência seguinte ao mês.
+- **O mês de 60 cabe com a resposta curta e a tabela (aula 03).** 13 cortes em vez de 73, sem perder gravação (simulado). Com o agente, só as ocorrências 41 a 60, uma execução: 20 de 20 e o relatório certo. Base para as aulas 04 e 09.
 - **O orçamento de 8.000 tokens estoura na 7ª ocorrência.** A perda aparece quando é preciso cortar: a regra do mês, os totais e o ponto em que o agente parou.
 
 ## Cores dos diagramas no L6
