@@ -1474,13 +1474,13 @@ const SOURCES = [
   { id: 'l108', title: 'L1·08 · A janela de contexto', url: '../l1/08-janela-de-contexto.html', note: 'Lá, o orçamento de uma chamada só, e o que acontece quando a janela estoura. Aqui a conversa cresce sozinha, porque o agente trabalha em muitas chamadas.' },
   { id: 'l502', title: 'L5·02 · O loop escrito à mão', url: '../l5/02-react.html', note: 'O loop é o mesmo arquivo, sem mudança. Ele para quando a mensagem do modelo não traz chamada de ferramenta. Conferir também o finish_reason (“length” quer dizer cortada) evitaria confundir o corte com o fim.' },
   { id: 'l511', title: 'L5·11 · Projeto: um agente estilo produção', url: '../l5/11-projeto.html', note: 'O agente da loja, com tarefas curtas. O L6 começa quando a tarefa fica longa.' },
-  { id: 'cache', title: 'L6·07 · Cache de contexto', url: SITE + 'aula/l6/cache', note: NAOPUB },
+  { id: 'cache', title: 'L6·07 · Cache de contexto', url: SITE + 'aula/l6/cache', note: 'Lá, o que o modelo já leu fica guardado e não precisa ser lido de novo.' },
   { id: 'orcamento', title: 'O orçamento da aula', url: SITE + 'aula/l6/contexto-recurso', note: `O teto de ${int(TETO)} é escolha nossa. As reservas também: 1.200 é o max_tokens usado no ensaio, porque 512 cortava algumas conferências; 600 cobre o maior resultado visto, de 546. No seu agente, meça os dois. Um resultado que não cabe na reserva precisa ser cortado antes de entrar.` },
   { id: 'codigo', title: 'quem_ocupa.py e orcar.py', url: SITE + 'aula/l6/contexto-recurso', note: 'Escritos para esta aula, só com biblioteca padrão. contar() é a função que devolve os tokens da conversa; aqui é o tokenizador do modelo. Numa API, use a contagem de tokens do provedor ou o usage da chamada anterior. O orçamento foi testado dentro do loop da L5·02, com as mensagens gravadas: ele avisa antes da chamada 17.' },
   { id: 'semreserva', title: 'O teto valendo, sem reserva (24/12/2026, porta 8601)', url: QW, note: `Retomamos as mensagens do ensaio antes da chamada 21 e limitamos a resposta ao que faltava para ${int(TETO)}. É uma simulação do limite: a janela real do modelo é bem maior, e uma API pode devolver erro em vez de cortar. Uma execução.` },
   ...FONTES_C,
   { id: 'praticas', title: 'As três práticas', url: SITE, note: 'As situações e os números são inventados, para treinar a decisão fora da loja. A biblioteca, o escritório e a imobiliária não existem.' },
-  { id: 'l602', title: 'L6·02 · Seleção e montagem de contexto', url: SITE + 'aula/l6/selecao', note: NAOPUB }];
+  { id: 'l602', title: 'L6·02 · Seleção e montagem de contexto', url: SITE + 'aula/l6/selecao', note: 'É a próxima aula: escolher o que entra no contexto, e em que ordem.' }];
 
 </script><script>
 'use strict';
