@@ -51,6 +51,10 @@ O agente de pós-venda do L5 recebe uma tarefa longa: **fechar o mês das trocas
 - **Referência sem a lista do que saiu não serve (aula 03).** Sem o campo do prazo, só com a referência, o modelo não abriu nenhuma resposta inteira e errou as 12. Com a lista, abriu as 12 e acertou 10, como com a resposta inteira.
 - **Totais prontos na tabela não consertaram a soma (aula 03).** 5 de 12, igual às gravações soltas. Com os totais em dia, 9 de 12, que ainda cabe na sorte (p = 0,22). Com o contexto curto, às vezes ele foi ler a ocorrência seguinte ao mês.
 - **O mês de 60 cabe com a resposta curta e a tabela (aula 03).** 13 cortes em vez de 73, sem perder gravação (simulado). Com o agente, só as ocorrências 41 a 60, uma execução: 20 de 20 e o relatório certo. Base para as aulas 04 e 09.
+- **A pergunta escolhe a estratégia (aula 05).** Num registro de 24 mil tokens, em 5 registros: um fato, buscar por campo 36 de 40 contra 20 por sentido, 5 com tudo dentro e 0 pelo resumo; o todo, com tudo dentro 19 de 30 contra 8 por sentido, 7 pelo resumo e 0 por campo. Em vários fatos, ninguém ganhou: campo 20, sentido 16, tudo 11 de 40. O zero do resumo nos fatos é por construção.
+- **Somar já é difícil com pouco texto (aula 05).** No todo, 18 de 30 com 40 linhas e 19 com o registro inteiro: encurtar não ajudou. Se a resposta é uma conta sobre uma coluna, o código conta.
+- **Outras palavras escondem linhas da busca (aula 05).** Em vários fatos com outras palavras, chegaram 0 de 20 por campo e 1 por sentido. Com o modelo escolhendo antes o motivo numa lista, as 40 perguntas com outras palavras foram de 16 para 28 certas (p = 0,0075).
+- **A curva em U não apareceu (aula 05).** Com 8 mil tokens, em 64: começo 20, meio 17, fim 8, e só começo e fim se separam. O palpite daria 13. Pergunta antes ou depois do registro: 3 e 7 de 24, cabe na sorte. Repetir no fim as linhas achadas levou de 13 para 51 de 60, mas elas sozinhas, sem o registro, já davam 56.
 - **O orçamento de 8.000 tokens estoura na 7ª ocorrência.** A perda aparece quando é preciso cortar: a regra do mês, os totais e o ponto em que o agente parou.
 
 ## Cores dos diagramas no L6

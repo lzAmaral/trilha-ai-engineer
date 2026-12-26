@@ -8,7 +8,7 @@ export const publicadas: Record<string, string[]> = {
 	l2: ['primeiras-chamadas', 'streaming', 'langchain', 'saidas-estruturadas', 'tool-calling', 'boas-ferramentas', 'workflows', 'concorrencia', 'robustez', 'custo-observabilidade', 'frameworks', 'projeto'],
 	l3: ['anatomia', 'few-shot', 'decomposicao', 'system-prompt', 'controle-de-saida', 'confiabilidade', 'versionamento', 'injecao', 'projeto'],
 	l5: ['o-que-e-agente', 'react', 'ferramentas', 'mcp', 'memoria', 'multiagentes', 'langgraph', 'sandbox', 'confiabilidade', 'frameworks', 'projeto'],
-	l6: ['contexto-recurso', 'selecao', 'compressao', 'contexto-ferramentas', 'cache']
+	l6: ['contexto-recurso', 'selecao', 'compressao', 'longo-contexto', 'contexto-ferramentas', 'cache']
 };
 
 export const numero = (nivel: Nivel, modulo: Modulo) =>
