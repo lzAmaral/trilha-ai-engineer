@@ -27,6 +27,17 @@
 	let tentativa = $state(0);
 	let frame = $state<HTMLIFrameElement>();
 
+	// As aulas são desenhadas e testadas com 900 px de altura, e o player corta o que passa da caixa.
+	// Numa janela mais baixa, a aula é montada com essa altura e reduzida para caber inteira.
+	// Até 640 px de altura ou 760 de largura não reduz: aí a própria aula muda de layout e rola.
+	const ALTURA_DA_AULA = 900;
+	const MENOR_ESCALA = 0.75;
+	let largura = $state(0);
+	let altura = $state(0);
+	let escala = $derived(
+		largura > 760 && altura > 640 ? Math.max(MENOR_ESCALA, Math.min(1, altura / ALTURA_DA_AULA)) : 1
+	);
+
 	$effect(() => {
 		// Reinicia ao trocar de aula ou ao tentar de novo.
 		void modulo.slug;
@@ -105,7 +116,7 @@
 			<a class="btn btn-secondary" href="/nivel/{nivel.slug}">Voltar ao nível</a>
 		</section>
 	{:else}
-		<div class="palco">
+		<div class="palco" bind:clientWidth={largura} bind:clientHeight={altura}>
 			{#key tentativa}
 				<iframe
 					bind:this={frame}
@@ -113,6 +124,7 @@
 					title="Aula: {modulo.titulo}"
 					onload={aoCarregar}
 					class:oculto={fase !== 'pronta'}
+					style:--escala={escala}
 				></iframe>
 			{/key}
 			{#if fase === 'carregando'}
@@ -141,8 +153,8 @@
 	.nome { font-size: var(--text-small); font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 44ch; }
 	.direita { justify-self: end; }
 	.curta { display: none; }
-	.palco { position: relative; min-height: 0; background: var(--color-page); }
-	iframe { width: 100%; height: 100%; border: 0; display: block; background: #f7f7f5; }
+	.palco { position: relative; min-height: 0; overflow: hidden; background: var(--color-page); }
+	iframe { width: calc(100% / var(--escala, 1)); height: calc(100% / var(--escala, 1)); transform: scale(var(--escala, 1)); transform-origin: 0 0; border: 0; display: block; background: #f7f7f5; }
 	iframe.oculto { visibility: hidden; }
 	.esqueleto { position: absolute; inset: 0; display: grid; grid-template-rows: 40px 1fr 72px; gap: var(--space-4); padding: var(--space-6) clamp(16px, 3vw, 44px); max-width: 1360px; margin: 0 auto; }
 	.esqueleto i { background: var(--color-fill-1); border-radius: var(--radius-lg); }
