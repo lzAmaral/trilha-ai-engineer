@@ -60,6 +60,14 @@ Igual à do L2 e do L3: `uv` com venv na pasta da aula, SDK `openai` para chat e
 
 ---
 
+## O que as aulas 12 a 15 mediram (27/12/2026)
+
+Antes de medir, as respostas das aulas 09 e 10 foram refeitas com os modelos baixados de novo: 59 de 59 iguais nas duas, em texto e em fontes. As respostas foram lidas pelo Claude, com a regra escrita antes; nenhuma pessoa conferiu.
+
+- **O framework igualado não muda a resposta (aula 14).** Com os mesmos pedaços, prefixos, prompt e parâmetros, LlamaIndex e LangChain deram 59 de 59 textos idênticos ao código à mão.
+- **Os padrões de fábrica custaram acerto (aula 14).** De 47: 25 à mão, 16 no LlamaIndex e 13 no LangChain. A queda do LangChain passa no teste nas duas execuções; a do LlamaIndex fica no limite. Um padrão trocado por vez não mudou o placar (23 a 26).
+- **O prompt da aula 09 nega sem base (aula 14).** Nas 28 perguntas que os documentos não respondem, ele admitiu em 11; o do LlamaIndex, em 23.
+
 ## L4 · Aula 01 · Ingestão e processamento de documentos (`ingestao`)
 
 - **Conteúdo:**
