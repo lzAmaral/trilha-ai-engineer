@@ -9,7 +9,8 @@ export const publicadas: Record<string, string[]> = {
 	l3: ['anatomia', 'few-shot', 'decomposicao', 'system-prompt', 'controle-de-saida', 'confiabilidade', 'versionamento', 'injecao', 'projeto'],
 	l4: ['ingestao', 'chunking', 'embeddings', 'busca-semantica', 'vector-db', 'hibrida', 'projeto-busca', 'arquitetura-rag', 'rag-do-zero', 'reranking', 'query-transform', 'citacoes', 'rag-avancado', 'rag-frameworks', 'projeto-rag'],
 	l5: ['o-que-e-agente', 'react', 'ferramentas', 'mcp', 'memoria', 'multiagentes', 'langgraph', 'sandbox', 'confiabilidade', 'frameworks', 'projeto'],
-	l6: ['contexto-recurso', 'selecao', 'compressao', 'memoria-estado', 'longo-contexto', 'contexto-ferramentas', 'cache', 'harness', 'projeto']
+	l6: ['contexto-recurso', 'selecao', 'compressao', 'memoria-estado', 'longo-contexto', 'contexto-ferramentas', 'cache', 'harness', 'projeto'],
+	l7: ['intro-evals']
 };
 
 export const numero = (nivel: Nivel, modulo: Modulo) =>

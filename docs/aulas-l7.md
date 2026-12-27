@@ -65,6 +65,15 @@ O L7 junta essas peças num sistema: corretores medidos, suite com gate, produç
 
 ---
 
+## O que as medições mostraram
+
+- **A troca de modelo ficou em aberto (aula 01).** Nas 77 perguntas com resposta, o Qwen3.5-4B foi de 40 para 48 certas (p = 0,039) pela leitura de hoje, e de 41 para 48 (p = 0,065) com a nota antiga do 1.5B. A regra escrita antes manda dizer "ainda não dá para dizer".
+- **Uma resposta separa os dois placares (aula 01).** É a do frete na troca (`ver-03`): o mesmo texto, certo numa leitura e errado na outra, porque a regra não dizia se resposta incompleta é erro. A aula 02 parte dela.
+- **Um teste de 5 perguntas quase nunca decide (aula 01).** De todos os 19.757.815 grupos de 5, 47% apontam o novo, 46% empatam e 7% apontam o de hoje. Só com perguntas que o de hoje errou, o novo nunca perde.
+- **Nota de escola maior não trouxe os fatos da loja (aula 01).** Na prova de geografia, 120 para 148 de 198. Onde a busca não trouxe a informação inteira, 2 a 2 em 25.
+
+---
+
 ## L7 · Aula 01 · Introdução a evals (`intro-evals`)
 
 - **Conteúdo:**
