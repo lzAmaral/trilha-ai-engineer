@@ -86,6 +86,10 @@ O L7 junta essas peças num sistema: corretores medidos, suite com gate, produç
 - **Em Text-to-SQL, o 4B passou no teste e ainda precisa de alguém lendo (aula 06).** 26 de 42 consultas certas, contra 16 do 1.5B (11 a 1, p = 0,006), com o mesmo esforço de ajuste. Nas difíceis, os dois acertaram 3 de 14.
 - **O corretor de SQL também erra (aula 06).** Nas 135 consultas lidas, comparar o texto reprovou 53 das 86 certas, e comparar o resultado só no banco de hoje aprovou 9 erradas. Com 78 bancos extras, nenhuma discordância com a leitura.
 - **Comentar o esquema e ajustar o prompt cabem na sorte (aula 06).** O 4B foi de 21 para 26 com os comentários (5 a 0, p = 0,25 com Holm).
+- **O gate herda o erro do juiz (aula 07).** A linha que mandava "ajudar" perdeu 15 e ganhou 4 pelo juiz (p = 0,019); pela leitura das 103, 8 a 3 (p = 0,23), e só a folga dos erros caros barra, por um. Nos pedaços de 200 palavras o juiz barra (18 a 6) e a leitura não confirma (14 a 6).
+- **"Nada pode cair" barra a mesma versão quase sempre (aula 07).** A 0,7, 9 notas caíram e 2 subiram sem mudança nenhuma. O gate escolhido barra a mesma versão em 3,3% das vezes. Com o erro deste juiz, só vê bem quedas a partir de 12 respostas em 103.
+- **Só uma das três notas do RAG passou para o juiz (aula 08).** "Responde" 57 de 60 (kappa 0,89). "Contexto" 50 (0,66) não passou no teste com Holm. "Apoiada" 38 (0,29), contra 46 de quem aprova tudo: o juiz reprovou as 12 respostas que só dizem "não encontrei".
+- **A métrica pronta empatou com aprovar tudo (aula 08).** `faithfulness` do DeepEval com o juiz local de 4B, em português: 14 de 24, contando 3 sem nota.
 
 ---
 
