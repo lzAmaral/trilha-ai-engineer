@@ -1431,7 +1431,7 @@ const resumo = pend({
 </script><script>
 'use strict';
 // L7·03 · o painel Fontes. Todo número deriva de dados.js; o que depende da medição leva a marca enquanto ela não existe.
-const LIDO = 'Lido em 27/12/2026.', NAOPUB = 'Aula ainda não publicada em 27/12/2026.', AQUI = SITE + 'aula/l7/offline-online';
+const LIDO = 'Lido em 27/12/2026.', AQUI = SITE + 'aula/l7/offline-online';
 const LEU = 'lidas uma a uma pelo Claude, o assistente de IA que produziu a aula, com a regra escrita antes; nenhuma pessoa conferiu';
 const FR = CT.fronteira || { n: 0, n_certa: 0, todas_certas: LE, todas_erradas: LE };
 const esp = D.falso ? `${MARCA}: os números desta nota são do ensaio. ` : '';
@@ -1454,7 +1454,7 @@ const SOURCES = [
   { id: 'kohavi', title: 'Kohavi e outros, 2009 · Controlled experiments on the web', url: 'https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf', note: `Sorteio por pessoa (p. 150), teste com duas metades iguais (p. 151), a conta do tamanho (p. 152) e “The choice of OEC must be made in advance”, a medida escolhida antes (p. 153 e 154). Lido no PDF em 27/12/2026.` },
   { id: 'miller', title: 'Evan Miller · How Not To Run an A/B Test', url: 'https://www.evanmiller.org/how-not-to-run-an-ab-test.html', note: `No exemplo dele, parar assim que o teste “dá” leva o engano de 5% a 26,1%. A nossa conta olha uma vez por dia, por isso o número é outro. ${LIDO}` },
   { id: 'l409', title: 'L4·09 · RAG do zero', url: '../l4/09-rag-do-zero.html', note: 'De lá vêm as 59 perguntas da suite antiga e o teste de McNemar. O intervalo das vinte conversas é o de Wilson, com 95%.' },
-  { id: 'l707', title: 'L7·07 · Suite de regressão', url: SITE + 'aula/l7/suite-regressao', note: `Lá, a suite roda a cada mudança e pode barrar a publicação. ${NAOPUB}` },
+  { id: 'l707', title: 'L7·07 · Suite de regressão', url: SITE + 'aula/l7/suite-regressao', note: `Lá, a suite roda a cada mudança e pode barrar a publicação.` },
   { id: 'praticas', title: 'As três práticas', url: AQUI, note: `O aeroporto, o banco de sangue e a prefeitura são inventados. As contas são de verdade: a do alarme saiu de 20.000 dias simulados com 200 mensagens; a da prefeitura, da mesma fórmula do teste A/B.` }];
 
 </script><script>
