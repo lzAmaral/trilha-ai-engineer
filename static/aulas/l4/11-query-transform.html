@@ -1135,8 +1135,8 @@ const SOURCES = [
   { id: 'cli', title: 'Terminal: rag.buscar da aula 09', url: 'https://huggingface.co/intfloat/multilingual-e5-small', note: 'research/caso_cli.py e caso-cli-stdout.txt: as duas buscas da revelação, com a função buscar do módulo da aula 09 (k = 3). Os ids batem com os de medidas.json.' },
   { id: 'placar52', title: 'Placar nas 52 perguntas do corpus com evidência', url: 'https://huggingface.co/intfloat/multilingual-e5-small',
     note: _R ? `research/medidas.json. ${['original', 'reescrita', 'multi-query', 'rag-fusion', 'hyde', 'multi-query só geradas', 'rag-fusion só geradas', 'hyde só o trecho', 'hyde (prompt literal)'].map(_fmtR).join('; ')}. A base reproduz o recall@3 de 36,5 da aula 09. Chamadas, tokens e segundos são extras por pergunta, além da resposta.` : '' },
-  { id: 'julgamento', title: 'Respostas da conversa, julgadas à mão', url: 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct',
-    note: 'research/julgamento.json. Só no conjunto de conversa (por tempo): k = 3, o prompt ancorado da aula 09 com o histórico antes da pergunta; a pergunta no prompt é sempre a da cliente, só a consulta da busca muda. Certa = responde o que foi perguntado com o fato da resposta de referência, sem afirmar nada que a contradiga (regra da aula 08). Feito uma vez, antes de montar as telas.' },
+  { id: 'julgamento', title: 'Como as respostas da conversa foram julgadas', url: 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct',
+    note: 'research/julgamento.json. Só no conjunto de conversa (por tempo): k = 3, o prompt ancorado da aula 09 com o histórico antes da pergunta; a pergunta no prompt é sempre a da cliente, só a consulta da busca muda. Certa = responde o que foi perguntado com o fato da resposta de referência, sem afirmar nada que a contradiga (regra da aula 08). Lidas uma a uma pelo Claude, o assistente de IA que produziu a aula, uma vez, antes de montar as telas; nenhuma pessoa conferiu.' },
   { id: 'sementes', title: 'Sensibilidade ao sorteio: temperature 0,7, seeds 1, 2 e 3', url: 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct',
     note: D.sementes ? `research/sementes.json (${D.sementes.data}): ${Object.entries(D.sementes.resumo).map(([n, v]) => `${n}: ${r1(v.r3)}`).join('; ')}. HyDE N = 3 é a média dos 3 trechos e da pergunta, como no artigo.` : 'Não rodou a tempo: a aula usa só temperature 0.' },
   { id: 'rrf', title: 'Reciprocal Rank Fusion (Cormack, Clarke e Büttcher 2009), na documentação do Elasticsearch', url: 'https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion', note: 'Soma de 1/(k + posição) em cada lista, com k = 60. É a mesma função rrf da aula 06 (hibrida.py).' },
@@ -1568,7 +1568,7 @@ const respostas = {
   steps: [{ id: 'evidencia', label: '', duration: 1 }, { id: 'certas', label: '', duration: .8 }, { id: 'casos', label: '', duration: .8 }],
   render({ state, time }) {
     const s = state.step, t = [0, 1, 2].map(k => localT(state, time, k)), n = D.conv.n;
-    const caption = [`Nas ${n} conversas, a reescrita leva a evidência ao prompt em ${CRx.reescrita.r3}, contra ${CRx.original.r3}. As respostas foram julgadas à mão, só neste conjunto.`,
+    const caption = [`Nas ${n} conversas, a reescrita leva a evidência ao prompt em ${CRx.reescrita.r3}, contra ${CRx.original.r3}. As respostas foram lidas uma a uma, só neste conjunto.`,
       `As respostas certas quase não mudam: ${JU.certas_original} e ${JU.certas_reescrita}${NB}de${NB}${n}. O “e pra GG?” passou a dar 103 a 110${NB}cm; outras viraram para o erro.`,
       'No Norte, a evidência chegou e o Qwen trocou o prazo. No “tem em GG?”, a consulta quase não mudou, mas a resposta virou. Responder bem é a aula 12.'][s];
     return { html: dual(G => respVis(G, { s, t }), RP_W, RP_T), caption };

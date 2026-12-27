@@ -1142,7 +1142,7 @@ const inteiroVsRag = {
   steps: [{ id: 'custo', label: '', duration: .9 }, { id: 'acerto', label: '', duration: 1.3 }, { id: 'onde', label: '', duration: .6 }],
   render({ state, time }) {
     const s = state.step, T = k => localT(state, time, k);
-    const caption = [`Nesta máquina, o inteiro leva ${seg(IN.med.inteiro_total)} por pergunta; o RAG, ${seg(IN.med.rag_total)}. Por isso só ${IN.n}${NB}perguntas, julgadas à mão.`,
+    const caption = [`Nesta máquina, o inteiro leva ${seg(IN.med.inteiro_total)} por pergunta; o RAG, ${seg(IN.med.rag_total)}. Por isso só ${IN.n}${NB}perguntas, com cada resposta lida.`,
       `Respostas certas: RAG ${de(IN.acertos.rag, IN.n)}, inteiro ${de(IN.acertos.inteiro, IN.n)}. Com ${IN.n}${NB}perguntas, é um indício, não uma medida.`,
       `Ter tudo no prompt não basta: na cláusula 6.2 e no prazo de troca, a evidência estava lá e o Qwen pegou o trecho errado.`][s];
     return { html: dual(G => ivrVis(G, { s, t0: T(0), t1: T(1), t2: T(2) }), IV_W, IV_T), caption };
@@ -1383,7 +1383,7 @@ const placar = {
     const e = 1;
     const html = dual(G => gop(placarVis(G, { s, t: [9, 9, 9], nums, foco }), e), PL_W, PL_T);
     const caption = [`Busca: a evidência inteira chegou em ${de(R59.ev, R59.n)}. Nas outras ${R59.n - R59.ev}, ${R59.sem_err} viraram resposta errada: falha de busca.`,
-      `Resposta: ${de(R59.ok, R59.n)} certas, julgadas à mão contra a referência. ${R59.sem_ok} delas vieram sem a evidência inteira no prompt.`,
+      `Resposta: ${de(R59.ok, R59.n)} certas, comparadas uma a uma com a referência. ${R59.sem_ok} delas vieram sem a evidência inteira no prompt.`,
       `Com a evidência no prompt, o Qwen ainda errou ${R59.ev_err}: falha de geração. Consertar só a busca deixaria ${R59.ev_err} dos ${R59.ev_err + R59.sem_err} erros.`][s];
     return { html, caption };
   }
@@ -1456,7 +1456,7 @@ const SOURCES = [
   { id: 'tokens-corpus', title: 'Tokens do corpus inteiro', url: 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct', note: `research/tokens_corpus.py: ${D.n_docs} documentos de documentos.jsonl, ${int(D.palavrasCorpus)} palavras (\\w+) e ${int(D.tokensCorpus)} tokens do Qwen.` },
   { id: 'inteiro', title: `Corpus inteiro × RAG em ${IN.n} perguntas`, url: 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct', note: `research/inteiro_vs_rag.py: ${IN.ids.join(', ')}. Mesmo system e mesmo formato nos dois; os ${D.n_docs} documentos na ordem de documentos.jsonl. Tempo total por chamada, sem cache (o servidor não tem). Subconjunto pequeno porque cada chamada com o corpus inteiro leva cerca de 2 minutos nesta máquina e quase esgota a memória.` },
   { id: 'sonda', title: 'Tempo até o primeiro token × tamanho do prompt', url: 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct', note: `research/sonda_contexto.py, pergunta do endereço: ${D.sonda.map(r => `${int(r.tok_in)} tokens → ${n1(r.ttft)} s`).join('; ')}.` },
-  { id: 'julgamento', title: 'Julgamento das respostas', url: 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct', note: 'research/julgamento.json: certa = responde o que foi perguntado com o fato da resposta de referência, sem afirmar nada que a contradiga; estilo não conta. Feito à mão, uma vez, antes de montar as telas.' },
+  { id: 'julgamento', title: 'Julgamento das respostas', url: 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct', note: 'research/julgamento.json: certa = responde o que foi perguntado com o fato da resposta de referência, sem afirmar nada que a contradiga; estilo não conta. Lidas uma a uma pelo Claude, o assistente de IA que produziu a aula, uma vez, antes de montar as telas; nenhuma pessoa conferiu.' },
   { id: 'rag59', title: `RAG de base nas perguntas do corpus`, url: 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct', note: `research/rag59.py: as 59 perguntas e uma nova (est-01, estoque). Os placares usam as ${R59.n} perguntas com resposta em documentos de cliente (fato, paráfrase, código, tabela, dois docs, versão). Fora do placar: as 7 “fora” (${R59.fora.absteve} de 7 abstenções) e as 5 “interno” (o procedimento interno chegou ao prompt em ${R59.interno.chegou} de 5; filtro por público é da aula 05). Evidência no contexto = todas as evidências literais da pergunta em algum dos 5 pedaços.` },
   { id: 'lewis', title: 'Lewis et al. 2020, Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks', url: 'https://arxiv.org/abs/2005.11401', note: '“models which combine pre-trained parametric and non-parametric memory for language generation”; “knowledge can be easily updated at test time … by simply replacing its non-parametric memory.”' },
   { id: 'anthropic-cr', title: 'Anthropic, Introducing Contextual Retrieval (19/09/2024)', url: 'https://www.anthropic.com/news/contextual-retrieval', note: '“If your knowledge base is smaller than 200,000 tokens (about 500 pages of material), you can just include the entire knowledge base in the prompt”; prompt caching: “reducing latency by > 2x and costs by up to 90%”. Citado, não executado.' },
