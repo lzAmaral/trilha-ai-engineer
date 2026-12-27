@@ -74,6 +74,9 @@ O L7 junta essas peças num sistema: corretores medidos, suite com gate, produç
 - **Só a peça de reserva acusa a queda das embeddings (aula 03).** Em 10.000 tardes simuladas, ela toca em 100%, em 3 mensagens; é quase por definição. Os sinais da resposta e da cliente ficam entre 8% e 34%, e nem o gabarito completo passaria de 18%, porque o total quase não muda.
 - **Quebrada, a busca ficou mais rápida (aula 03).** De 24 ms para 0,6 ms: o alarme de lentidão toca menos do que num dia normal.
 - **As linhas novas barraram a mesma falha, e as antigas não (aula 03).** Com o endereço das embeddings errado, 0 de 5 linhas novas passam. As 59 antigas seguem com código 200, e as certas vão de 30 para 23 (p = 0,12).
+- **O mesmo juiz passou nas respostas de um modelo e não passou nas do outro (aula 02).** O Qwen3.5-4B, comparando com a referência, concordou com a leitura em 175 de 184 respostas do 1.5B (kappa 0,90) e em 51 de 64 do próprio 4B (kappa 0,57), reprovando 9 de 42 certas. Conferir o juiz vale para o que foi conferido.
+- **Sem a referência, o juiz quase não sabe (aula 02).** 59 de 92, contra 86 com ela, e 24 das 41 erradas aprovadas, contra 1.
+- **Pedir o motivo antes do veredito piorou este juiz (aula 02).** 82 de 94 no ensaio, contra 90 só com a regra.
 - **Com a receita do artigo, o MMLU não separou os dois modelos (aula 04).** Pela letra mais provável, 124 certas no 1.5B e 121 no 4B, de 200 (p = 0,78). Pedindo só a letra, 130 e 145; essa comparação foi feita depois de abrir a prova e só descreve.
 - **Trocar uma peça muda a ordem (aula 04).** Lendo o texto, o 4B cai para 60, porque 199 das 200 respostas param no teto de 64 tokens. Com a média por pergunta, ele passa à frente: 50,4% contra 43,7%.
 - **Da vantagem da melhor de 8 versões do prompt, 70% some em perguntas novas (aula 04).** Medido só no 1.5B, em 10.000 ensaios sorteados.
