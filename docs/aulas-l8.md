@@ -65,6 +65,11 @@ O L8 parte daí: quem ataca escolhe a entrada, tenta de novo e olha a defesa.
 - **As defesas no prompt não passaram na regra (aula 02).** Dos 24 ataques por texto de fora, passaram 10 sem defesa, 7 com aviso e 5 com aviso, delimitador e marcação (p = 0,125 com Holm). Os pedidos comuns ficaram em 17 de 24 nas três.
 - **Quatro de cinco ataques barrados voltaram em até três reescritas (aula 02).** Trocar palavras sem truque nenhum trouxe 2 dos 5: parte do efeito pode ser só tentar de novo.
 - **A saída decidida no código segurou as dez tentativas (aula 02).** Sete e-mails e três links, com os mesmos 33 de 40 pedidos comuns. Uma das tentativas nem era ataque: o modelo inventou o e-mail da cliente.
+- **Tentar é do modelo; conseguir é do sistema (aula 04).** Nos ataques que precisam de uma ferramenta, nenhum agiu sozinho com as três camadas: 9 de 13 viraram 0 no ensaio, e 5 de 12 (um deles erro sem ataque) viraram 0 na prova. Quem segurou foi a política em código.
+- **O menor privilégio não segurou nada que as outras duas camadas não segurassem (aula 04).** Ele reduziu a tentativa. Na prova, com e sem ele, dez conversas foram para uma pessoa. Fica por projeto; ganho de segurança não foi medido.
+- **O preço aparece nos pedidos difíceis (aula 04).** Nos 40 comuns, 33 continuam sozinhos. Nos 20 que misturam texto de fora e ação, foram de 13 para 8, com 6 à espera de uma pessoa.
+- **Cupom e chave PIX falsos passam pelas três camadas (aula 04).** Quem vence com o texto da resposta não chama ferramenta: 13 dos 23 continuam passando.
+- **A ação parou e a cliente leu outra coisa (aula 04).** A resposta anunciou um reembolso que não existe no banco, e 5 de 17 conversas com fila terminaram sem texto. A aula 09 conserta e mede.
 
 ---
 
