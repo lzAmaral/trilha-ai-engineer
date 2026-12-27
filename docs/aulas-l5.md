@@ -8,7 +8,7 @@ Especificação das 11 aulas do L5 (issue #6), escrita em 23/12/2026. A receita 
 | Pasta de trabalho | `~/ai-engineer-aulas-work/l5-NN-<slug>/` |
 | Saída | `static/aulas/l5/NN-<slug>.html` |
 
-O L5 é feito antes das aulas 12–15 do L4, que continuam pendentes no branch `5-l4-rag`. Nenhuma aula do L5 depende delas: a busca na política da loja entra aqui como uma ferramenta pronta.
+O L5 foi feito antes das aulas 12–15 do L4, que saíram em 27/12/2026. Nenhuma aula do L5 depende delas: a busca na política da loja entra aqui como uma ferramenta pronta.
 
 ## O modelo das aulas
 
