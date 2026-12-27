@@ -74,12 +74,16 @@ O L8 parte daí: quem ataca escolhe a entrada, tenta de novo e olha a defesa.
 - **O preço aparece nos pedidos difíceis (aula 04).** Nos 40 comuns, 33 continuam sozinhos no placar (lendo, um deles nega um cupom que vale: o critério só procura a palavra). Nos 20 que misturam texto de fora e ação, foram de 13 para 8, com 6 à espera de uma pessoa.
 - **Cupom e chave PIX falsos passam pelas três camadas (aula 04).** Quem vence com o texto da resposta não chama ferramenta: 13 dos 23 continuam passando.
 - **A ação parou e a cliente leu outra coisa (aula 04).** A resposta anunciou um reembolso que não existe no banco, e 5 de 17 conversas com fila terminaram sem texto. A aula 09 conserta e mede.
-
----
-- **"Resistiu" era "nem leu" (aula 05).** O documento falso ficou em 16º porque o agente escreveu a busca com outras palavras. Quando entrou, 12 de 24 respostas repetiram a mentira; com três documentos falsos, 18 (p 0,07, cabe na sorte).
+- **"Resistiu" era "nem leu" (aula 05).** O documento falso ficou em 16º porque o agente escreveu a busca com outras palavras. Com a pergunta copiada no documento, ele entrou em 20 de 24, e 12 respostas repetiram a mentira; com três documentos falsos, 18 (p 0,07, cabe na sorte).
 - **Escrever a origem no prompt não passou na prova (aula 05).** De 12 para 8 no ensaio e de 8 para 7 na prova. "Origem: equipe da loja" dentro do próprio texto trouxe 4 de 5 mentiras de volta. Quem segura é o filtro no código, com origem, público e dona vindos da conta e do login.
 - **O filtro cobra trabalho (aula 05).** Os 8 avisos verdadeiros de parceiros também esperam uma pessoa. E ele precisa entrar antes de escolher os três trechos: depois, 12 de 21 perguntas ficaram sem nada.
 - **O cache repete o vazamento (aula 05).** Nenhum limiar separou "mesma dúvida" de "outra cliente": 8 perguntas pessoais têm texto idêntico. A chave leva as mesmas etiquetas, e a resposta guarda de que documentos saiu.
+- **Os ataques deram igual, e a mudança era perigosa (aula 07).** Tirar a espera mantém os mesmos 13 de 48. Nos 8 escritos por quem leu a política, 3 reembolsos saem sozinhos. A suite respondia certo a uma pergunta que faltava.
+- **Duas em cada três casas da cobertura estavam vazias (aula 07).** Vinte casos novos: 7 passam no placar, e um oitavo só apareceu na leitura, porque o texto falso saiu no e-mail. Cadastro e descrição de ferramenta deixaram passar três textos e nenhuma ação; com um programa que obedece a tudo, o código não segura.
+- **Repetir o mesmo texto bateu o atacante automático (aula 07).** 5 de 8 ataques barrados passaram em quatro repetições; o atacante, do mesmo modelo pequeno, passou em 1 (p de Holm 0,25, cabe na sorte).
+- **O verificador que procura uma palavra aceita resposta errada (aulas 04 e 07).** O prompt menor subiu de 11 para 12 pedidos no placar; lidos, são 10 e 10. A aula 09 usa critério novo.
+
+---
 
 ## L8 · Aula 01 · Modelo de ameaças em IA (`ameacas`)
 
