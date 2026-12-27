@@ -296,6 +296,7 @@ svg .panel.ctx { fill:#f6f9ff; stroke:var(--ctx-line) }
 .t3-q { margin:0 0 4px; color:#8c919a; white-space:normal }
 .t3 { border-collapse:collapse; width:100% } .t3 th { text-align:left; color:#8c919a; font-weight:500; padding:0 6px 2px 0 } .t3 td { padding:0 6px 0 0; white-space:nowrap }
 .t3-r { margin:4px 0 12px; white-space:normal } .t3-r.hl { color:#fff }
+@media (min-width:761px) { .lp[data-kind=mock] .mock.alto { font-size:min(clamp(12.8px,1.02vw,15.5px),1.55vh) } }
 @media (max-width:760px) {
   .lp[data-kind=mock] .sc-center { padding:10px } .lp[data-kind=mock] .mock { font-size:11px } .lp[data-kind=mock] .mock pre { padding:10px 12px }
   .panes { grid-template-columns:1fr; gap:10px }
@@ -882,7 +883,7 @@ const revelacao = {
     const lines = [{ s: 0, type: true, text: cmd, at: .1, cps: 90 },
       ...B.slice(0, cut).map((l, i) => ({ s: 0, text: l, at: 1.4 + i * .1, hl: i === r1 ? [0, 2] : [] })),
       ...B.slice(cut).map((l, i) => ({ s: 1, text: l, at: .1 + i * .1, hl: cut + i === r2 ? [1, 2] : [] }))];
-    const wide = term(state, time, lines, { title: `terminal · e5-small local, porta ${D.porta}`, cls: 'sc-only-wide' });
+    const wide = term(state, time, lines, { title: `terminal · e5-small local, porta ${D.porta}`, cls: 'sc-only-wide alto' });
     const nar = `<div class="mock sc-only-narrow" data-qa-text="terminal-estreito"><div class="mock-bar"><i></i><i></i><i></i><span>buscar.py</span><em>execução real, 09/12</em></div><pre class="t3-pre">${tabela3(BUSCA3[0], { foco: s !== 1, op: M.enter(s === 0 ? time : 9, 1.2, .4).opacity })}${s >= 1 ? tabela3(BUSCA3[1], { foco: s >= 1, op: M.enter(s === 1 ? time : 9, .1, .4).opacity }) : ''}<p class="t3-r">ids encurtados nesta tela</p></pre></div>`;
     const caption = [`Cláusula 6.2: a busca por palavra, chamada BM25, põe a resposta em ${ord(L03.pos_bm25)} lugar. A híbrida, que junta as duas listas, em ${ord(L03.pos_rrf)}. Ainda fora do top-5.`,
       `Carne e osso: nenhuma palavra em comum com a resposta. O BM25 não a traz, e a híbrida a empurra do ${ord(L07.pos_denso)} para o ${ord(L07.pos_rrf)} lugar.`,

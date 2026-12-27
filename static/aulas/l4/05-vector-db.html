@@ -294,6 +294,7 @@ svg .panel.ctx { fill:#f6f9ff; stroke:var(--ctx-line) }
 .mini-tab span:nth-child(2n+1) { color:var(--muted) }
 .mini-tab.quatro { grid-template-columns:auto 1fr auto 1fr }
 .lp[data-kind=mock] .mock.code pre { font-size:13px; line-height:1.42 }
+@media (min-width:761px) { .lp[data-kind=mock] .mock.alto { font-size:min(clamp(12.8px,1.02vw,15.5px),1.55vh) } }
 @media (max-width:760px) {
   .lp[data-kind=mock] .sc-center { padding:10px } .lp[data-kind=mock] .mock { font-size:11px } .lp[data-kind=mock] .mock pre { padding:10px 12px }
   .panes { grid-template-columns:1fr; gap:10px }
@@ -3781,7 +3782,7 @@ const annReal = {
     const caption = [`${mil(AN.N)}${NB}vetores sintéticos de ${AN.D}${NB}números, ${int(AN.NQ)}${NB}perguntas novas, um núcleo. A força bruta leva ${ms2(AN.bruta_ms)} por consulta e acha os 10 certos.`,
       `HNSW: com ef = 64, o recall@10 chega a ${n3(h.recall)} em ${ms2(h.ms)}, ${Math.round(AN.bruta_ms / h.ms)}${NB}vezes mais rápido. Subir o ef sobe o recall e o tempo.`,
       `IVF: com nprobe = 1, recall de ${n3(v1.recall)}; com nprobe = 4, ${n3(v.recall)} em ${ms2(v.ms)}, olhando uns ${int(v.comparados)} dos ${mil(AN.N)}${NB}vetores.`][s];
-    return { html: `<div class="sc-center">${term(state, time, lines, { title: 'terminal · vetores sintéticos, um núcleo', qa: 'terminal' })}</div>`, caption };
+    return { html: `<div class="sc-center">${term(state, time, lines, { title: 'terminal · vetores sintéticos, um núcleo', qa: 'terminal', cls: 'alto' })}</div>`, caption };
   }
 };
 

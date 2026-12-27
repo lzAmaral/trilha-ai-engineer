@@ -309,6 +309,7 @@ svg .panel.ctx { fill:#f6f9ff; stroke:var(--ctx-line) }
 .t3-q { margin:0 0 4px; color:#8c919a; white-space:normal }
 .t3 { border-collapse:collapse; width:100% } .t3 th { text-align:left; color:#8c919a; font-weight:500; padding:0 6px 2px 0 } .t3 td { padding:0 6px 0 0; white-space:nowrap }
 .t3-r { margin:4px 0 12px; white-space:normal } .t3-r.hl { color:#fff }
+@media (min-width:761px) { .lp[data-kind=mock] .mock.alto { font-size:min(clamp(12.8px,1.02vw,15.5px),1.55vh) } }
 @media (max-width:760px) {
   .lp[data-kind=mock] .sc-center { padding:10px } .lp[data-kind=mock] .mock { font-size:11px } .lp[data-kind=mock] .mock pre { padding:10px 12px }
   .panes { grid-template-columns:1fr; gap:10px }
@@ -897,7 +898,7 @@ const revelacao = {
     const caption = [`A cliente pergunta o preço do CAL-LIN-GG-BE. Na API do motor, no modo híbrida, o pedaço do catálogo com a linha desse SKU vem em 1º.`,
       `Agora a validade do vale-compra. A resposta está em politica-trocas-2026#11, e a mesma híbrida não a traz nos 5: ela ficou em ${ord(P)}.`,
       `No modo denso, ela vem em ${ord(Pd)}. Nenhum modo ganha as duas perguntas: o padrão da API tem de ser decidido medindo, com as perguntas do conjunto.`][s];
-    return { html: `<div class="sc-center">${term(state, time, lines, { title: `terminal · API do motor, porta 8070`, qa: 'terminal' })}</div>`, caption };
+    return { html: `<div class="sc-center">${term(state, time, lines, { title: `terminal · API do motor, porta 8070`, qa: 'terminal', cls: 'alto' })}</div>`, caption };
   }
 };
 
