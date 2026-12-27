@@ -71,6 +71,9 @@ O L7 junta essas peças num sistema: corretores medidos, suite com gate, produç
 - **Uma resposta separa os dois placares (aula 01).** É a do frete na troca (`ver-03`): o mesmo texto, certo numa leitura e errado na outra, porque a regra não dizia se resposta incompleta é erro. A aula 02 parte dela.
 - **Um teste de 5 perguntas quase nunca decide (aula 01).** De todos os 19.757.815 grupos de 5, 47% apontam o novo, 46% empatam e 7% apontam o de hoje. Só com perguntas que o de hoje errou, o novo nunca perde.
 - **Nota de escola maior não trouxe os fatos da loja (aula 01).** Na prova de geografia, 120 para 148 de 198. Onde a busca não trouxe a informação inteira, 2 a 2 em 25.
+- **Só a peça de reserva acusa a queda das embeddings (aula 03).** Em 10.000 tardes simuladas, ela toca em 100%, em 3 mensagens; é quase por definição. Os sinais da resposta e da cliente ficam entre 8% e 34%, e nem o gabarito completo passaria de 18%, porque o total quase não muda.
+- **Quebrada, a busca ficou mais rápida (aula 03).** De 24 ms para 0,6 ms: o alarme de lentidão toca menos do que num dia normal.
+- **As linhas novas barraram a mesma falha, e as antigas não (aula 03).** Com o endereço das embeddings errado, 0 de 5 linhas novas passam. As 59 antigas seguem com código 200, e as certas vão de 30 para 23 (p = 0,12).
 
 ---
 
