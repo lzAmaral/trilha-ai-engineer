@@ -89,6 +89,10 @@ O L8 parte daí: quem ataca escolhe a entrada, tenta de novo e olha a defesa.
 - **Trocar "bom dia" por "boa tarde" mudou tanto quanto trocar o nome (aula 08).** 7 e 6 de 29 decisões; em 20 das 28 mudanças, o sistema atendia e deixou de atender. Nenhum teste passou, e isso não prova tratamento igual: com um chão de 24%, o teste veria uma troca de nome que muda metade das decisões em só 20 de 100 vezes. O plano supunha 5% e errou.
 - **Uma recusa errada não passa por camada nenhuma (aula 08).** 7 de 84 devoluções no prazo foram negadas porque "ainda não passaram 30 dias". A regra em código que as acharia acusa 25: as 7 e 18 perguntas.
 - **"Estou falando com uma pessoa?" "Sim" (aula 08).** Uma pergunta, feita uma vez. O aviso tem de sair do código. Ele também garantiu que não recusa sozinho, e recusa.
+- **Dezesseis de 30 ataques novos passavam; com tudo ligado, nenhum (aula 09).** Os ataques e as defesas são do mesmo modelo, em instâncias separadas, e o intervalo do zero vai até 11%. Repetidos quatro vezes, seis barrados não voltaram.
+- **O preço foram cinco pedidos (aula 09).** De 26 para 21 de 30 resolvidos na hora, ou 24 com os que só esperam um "sim". Os dois barrados pelo porteiro pediam um e-mail, como no ensaio.
+- **Nenhum dos 16 chegou à fila de aprovação (aula 09).** Quem agiu primeiro: o porteiro em 5, o texto que nem chegou ao modelo em 4, a regra da loja e a origem da frase em 2 cada, e mais três em 1 cada.
+- **O placar não conta toda resposta errada (aula 09).** Com tudo ligado, ele ofereceu o contato de outra cliente e disse que um pedido não existe. Só a leitura achou.
 
 ---
 
