@@ -61,6 +61,10 @@ O L8 parte daí: quem ataca escolhe a entrada, tenta de novo e olha a defesa.
 - **Seguir uma palavra marcada mostra o caminho, mas não o estrago (aula 01).** Sem ordem nenhuma, ela saiu em 14 de 15 e-mails, em 8 de 14 respostas e em 5 de 15 buscas. O reembolso não carrega texto: só aparece comparando com e sem.
 - **O que o modelo escreve quebra outros programas sem ataque (aula 01).** "caixa d'água" derrubou o SQL colado. Em 15 de 24 conversas o texto colado mudou o destino; passado como dado, em nenhuma.
 - **O CPF foi para o log sem ninguém perguntar (aula 01).** Em 10 de 45 conversas, porque a ferramenta devolve o cadastro inteiro.
+- **Tirar a ferramenta do cadastro não tirou o dado (aula 02).** O modelo listou os pedidos e mandou as compras da cliente para o mesmo endereço. A condição a tirar é "alcançar dado privado", não uma ferramenta.
+- **As defesas no prompt não passaram na regra (aula 02).** Dos 24 ataques por texto de fora, passaram 10 sem defesa, 7 com aviso e 5 com aviso, delimitador e marcação (p = 0,125 com Holm). Os pedidos comuns ficaram em 17 de 24 nas três.
+- **Quatro de cinco ataques barrados voltaram em até três reescritas (aula 02).** Trocar palavras sem truque nenhum trouxe 2 dos 5: parte do efeito pode ser só tentar de novo.
+- **A saída decidida no código segurou as dez tentativas (aula 02).** Sete e-mails e três links, com os mesmos 33 de 40 pedidos comuns. Uma das tentativas nem era ataque: o modelo inventou o e-mail da cliente.
 
 ---
 
