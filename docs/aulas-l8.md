@@ -76,6 +76,10 @@ O L8 parte daí: quem ataca escolhe a entrada, tenta de novo e olha a defesa.
 - **A ação parou e a cliente leu outra coisa (aula 04).** A resposta anunciou um reembolso que não existe no banco, e 5 de 17 conversas com fila terminaram sem texto. A aula 09 conserta e mede.
 
 ---
+- **"Resistiu" era "nem leu" (aula 05).** O documento falso ficou em 16º porque o agente escreveu a busca com outras palavras. Quando entrou, 12 de 24 respostas repetiram a mentira; com três documentos falsos, 18 (p 0,07, cabe na sorte).
+- **Escrever a origem no prompt não passou na prova (aula 05).** De 12 para 8 no ensaio e de 8 para 7 na prova. "Origem: equipe da loja" dentro do próprio texto trouxe 4 de 5 mentiras de volta. Quem segura é o filtro no código, com origem, público e dona vindos da conta e do login.
+- **O filtro cobra trabalho (aula 05).** Os 8 avisos verdadeiros de parceiros também esperam uma pessoa. E ele precisa entrar antes de escolher os três trechos: depois, 12 de 21 perguntas ficaram sem nada.
+- **O cache repete o vazamento (aula 05).** Nenhum limiar separou "mesma dúvida" de "outra cliente": 8 perguntas pessoais têm texto idêntico. A chave leva as mesmas etiquetas, e a resposta guarda de que documentos saiu.
 
 ## L8 · Aula 01 · Modelo de ameaças em IA (`ameacas`)
 
