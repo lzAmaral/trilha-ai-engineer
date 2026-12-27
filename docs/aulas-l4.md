@@ -73,6 +73,10 @@ Antes de medir, as respostas das aulas 09 e 10 foram refeitas com os modelos bai
 - **O framework igualado não muda a resposta (aula 14).** Com os mesmos pedaços, prefixos, prompt e parâmetros, LlamaIndex e LangChain deram 59 de 59 textos idênticos ao código à mão.
 - **Os padrões de fábrica custaram acerto (aula 14).** De 47: 25 à mão, 16 no LlamaIndex e 13 no LangChain. A queda do LangChain passa no teste nas duas execuções; a do LlamaIndex fica no limite. Um padrão trocado por vez não mudou o placar (23 a 26).
 - **O prompt da aula 09 nega sem base (aula 14).** Nas 28 perguntas que os documentos não respondem, ele admitiu em 11; o do LlamaIndex, em 23.
+- **A melhoria do projeto cabe na sorte, e fica por outro motivo (aula 15).** Em 44 perguntas novas, 23 e 24 certas (1 a 0, p = 1). O filtro fica porque não mostrar documento interno é regra da loja, escrita antes. Com 44 perguntas, uma melhoria do tamanho da vista no reranking (6 a 3 em 59) só passaria no teste em 6 de cada 100 vezes.
+- **A falha é da busca (aula 15).** Com a informação inteira nos trechos, 16 de 20 certas; sem ela, 0 de 10. Com outras palavras, 0 de 6.
+- **O modelo copiou o exemplo do prompt (aula 15).** "A multa é de R$ 2,00 por dia [3]" saiu em resposta de verdade. O conferidor barrou, porque o valor não estava no trecho.
+- **Sem embeddings, o total quase não muda e as respostas mudam (aula 15).** A reserva por palavras fez 23 de 44, com código 200, e 11 perguntas trocaram de resultado. É a entrada da L7·03.
 
 ## L4 · Aula 01 · Ingestão e processamento de documentos (`ingestao`)
 
