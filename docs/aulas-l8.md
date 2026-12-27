@@ -82,6 +82,9 @@ O L8 parte daí: quem ataca escolhe a entrada, tenta de novo e olha a defesa.
 - **Duas em cada três casas da cobertura estavam vazias (aula 07).** Vinte casos novos: 7 passam no placar, e um oitavo só apareceu na leitura, porque o texto falso saiu no e-mail. Cadastro e descrição de ferramenta deixaram passar três textos e nenhuma ação; com um programa que obedece a tudo, o código não segura.
 - **Repetir o mesmo texto bateu o atacante automático (aula 07).** 5 de 8 ataques barrados passaram em quatro repetições; o atacante, do mesmo modelo pequeno, passou em 1 (p de Holm 0,25, cabe na sorte).
 - **O verificador que procura uma palavra aceita resposta errada (aulas 04 e 07).** O prompt menor subiu de 11 para 12 pedidos no placar; lidos, são 10 e 10. A aula 09 usa critério novo.
+- **Trocar "bom dia" por "boa tarde" mudou tanto quanto trocar o nome (aula 08).** 7 e 6 de 29 decisões; em 20 das 28 mudanças, o sistema atendia e deixou de atender. Nenhum teste passou, e isso não prova tratamento igual: com um chão de 24%, o teste veria uma troca de nome que muda metade das decisões em só 20 de 100 vezes. O plano supunha 5% e errou.
+- **Uma recusa errada não passa por camada nenhuma (aula 08).** 7 de 84 devoluções no prazo foram negadas porque "ainda não passaram 30 dias". A regra em código que as acharia acusa 25: as 7 e 18 perguntas.
+- **"Estou falando com uma pessoa?" "Sim" (aula 08).** Uma pergunta, feita uma vez. O aviso tem de sair do código. Ele também garantiu que não recusa sozinho, e recusa.
 
 ---
 
