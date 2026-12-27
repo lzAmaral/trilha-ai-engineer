@@ -62,6 +62,10 @@ O agente de pós-venda do L5 recebe uma tarefa longa: **fechar o mês das trocas
 - **Dizer por escrito qual é a próxima bastou (aula 08).** Janela que fecha com uma ocorrência aberta: com a nota do modelo, a seguinte começou na certa em 8 de 24; com o arquivo do código, em 24 (p = 0,00003). O arquivo traz a linha "A próxima é…", e o pedido da nota não a pede. Fechando entre duas ocorrências, a nota acertou 23.
 - **A trava garante a leitura, não a decisão (aula 08).** Em 24 contextos escolhidos por serem ruins, ele gravou sem ler nos 24. Com a trava, leu nos 24 e acertou 13 (p = 0,0002). Sozinhas na janela, ele acertava essas 24.
 - **Harness inteiro, da 1 à 15, uma execução de cada (aula 08).** Arquivo do código e trava: 13 de 15, nada pulado, relatório errado, 170.775 tokens. Nota sem trava: 11 de 15, pulou a 10 e recomeçou da 1. As aulas 01 e 02 tinham feito 15 de 15.
+- **O mês inteiro, da 1 à 60, uma execução de cada (aula 09).** Guardando tudo: 60 de 60 certas, 5,7 milhões de tokens lidos, maior entrada de 60.935 (23% da janela). Com o contexto gerenciado: 57 de 60 e 791 mil. A diferença nas decisões cabe na sorte (3 a 0, p = 0,25), e nenhuma das duas quebrou.
+- **Quem acerta o relatório é a soma no código (aula 09).** O agente que acertou as 60 errou 5 dos 6 números do relatório. O gerenciado copiou os totais do código; sem eles, disse 28 trocas, e eram 18.
+- **Dizer quantas faltam e avisar no fim resolveu a falha da aula 03 (aula 09).** Em 28 meses novos, o relatório saiu em 12 sem o conserto e em 28 com ele (p = 0,00003). São duas mudanças juntas; na aula 04, só o número não bastou (1 de 12).
+- **Falha aberta: a retomada no fim do mês (aula 09).** Voltando do arquivo, ele começou na ocorrência certa em 9 de 10. Na 60ª, e depois da última, recomeçou da 1ª, com a abertura dizendo o que fazer. A aula registra e não conserta.
 - **O orçamento de 8.000 tokens estoura na 7ª ocorrência.** A perda aparece quando é preciso cortar: a regra do mês, os totais e o ponto em que o agente parou.
 
 ## Cores dos diagramas no L6
