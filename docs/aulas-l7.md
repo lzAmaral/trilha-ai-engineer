@@ -90,6 +90,10 @@ O L7 junta essas peças num sistema: corretores medidos, suite com gate, produç
 - **"Nada pode cair" barra a mesma versão quase sempre (aula 07).** A 0,7, 9 notas caíram e 2 subiram sem mudança nenhuma. O gate escolhido barra a mesma versão em 3,3% das vezes. Com o erro deste juiz, só vê bem quedas a partir de 12 respostas em 103.
 - **Só uma das três notas do RAG passou para o juiz (aula 08).** "Responde" 57 de 60 (kappa 0,89). "Contexto" 50 (0,66) não passou no teste com Holm. "Apoiada" 38 (0,29), contra 46 de quem aprova tudo: o juiz reprovou as 12 respostas que só dizem "não encontrei".
 - **A métrica pronta empatou com aprovar tudo (aula 08).** `faithfulness` do DeepEval com o juiz local de 4B, em português: 14 de 24, contando 3 sem nota.
+- **O agente do L5 conta a verdade quando tudo funciona, e inventa quando a ferramenta fica muda (aula 09).** Com a loja funcionando, 718 de 720 textos batem com o banco. Com a resposta vazia na hora de gravar, 37 de 38 disseram "feito" sem nada gravado (18 tarefas a 0 contra o erro escrito). Por isso a mensagem final deve sair do banco.
+- **O caminho exato reprova quem acertou (aula 09).** 238 das 626 execuções certas; "contém a solução" aprova 22 erradas, todas com ação indevida. A trajetória não achou nenhum erro que o banco já não mostrasse.
+- **A mesma média esconde a constância (aula 09).** Na v5, 100% das tarefas deram certo ao menos uma vez e 71% nas quatro.
+- **Defeito achado no agente da L5·11 (aula 09).** Se o reembolso grava e a resposta se perde, o segundo pedido quebra a ficha de aprovação: 5 das 171 conversas. A 09 mediu com a correção; a L5·11 publicada segue como estava.
 
 ---
 
