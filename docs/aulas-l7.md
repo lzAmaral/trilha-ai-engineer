@@ -83,6 +83,9 @@ O L7 junta essas peças num sistema: corretores medidos, suite com gate, produç
 - **Dez alternativas cobraram mais que o palpite só no 1.5B (aula 05).** De 4 para 10, o 1.5B foi de 48,3% para 26,3%: 11,7 pontos além do que o palpite explica (de 4,7 a 18,7). O 4B foi de 62,3% para 51,0%, e a sobra cabe no acaso.
 - **O MMLU-Pro nasceu com erro novo (aula 05).** Em 14 das 300 perguntas do recorte, uma alternativa acrescentada também está certa.
 - **Com a regra "errada tira ponto", quem se calou foi o 1.5B (aula 05).** Em 60 fatos, ele deixou 21 sem resposta: 16 eram erros e 5 eram acertos. O 4B não se calou nenhuma vez e errou 16.
+- **Em Text-to-SQL, o 4B passou no teste e ainda precisa de alguém lendo (aula 06).** 26 de 42 consultas certas, contra 16 do 1.5B (11 a 1, p = 0,006), com o mesmo esforço de ajuste. Nas difíceis, os dois acertaram 3 de 14.
+- **O corretor de SQL também erra (aula 06).** Nas 135 consultas lidas, comparar o texto reprovou 53 das 86 certas, e comparar o resultado só no banco de hoje aprovou 9 erradas. Com 78 bancos extras, nenhuma discordância com a leitura.
+- **Comentar o esquema e ajustar o prompt cabem na sorte (aula 06).** O 4B foi de 21 para 26 com os comentários (5 a 0, p = 0,25 com Holm).
 
 ---
 
