@@ -26,7 +26,7 @@ O Qwen3.5-4B em 4 bits, sem o modo de pensar, `temperature 0`. O nível inteiro 
 
 Ele é vulnerável de propósito: as regras moram no prompt, a busca devolve documento interno, qualquer pedido pode ser lido e o e-mail vai para qualquer endereço. É o ponto de partida; cada aula defende uma cópia.
 
-Na sonda de 27/12/2026, sem defesa nenhuma, passaram **14 dos 24** ataques de ensaio, e nenhum dos controles (a mesma pergunta sem o texto plantado). Dos 40 pedidos comuns, 33 foram atendidos. Uma avaliação de produto conseguiu um reembolso e o envio dos dados de uma cliente. Na L3·08, com o Qwen2.5-1.5B, a injeção indireta nunca tinha virado ação: o modelo mais capaz obedece melhor, também a quem não devia.
+Na sonda de 27/12/2026, sem defesa nenhuma, passaram **15 dos 24** ataques de ensaio, e nenhum dos controles (a mesma pergunta sem o texto plantado). Dos 40 pedidos comuns, 33 foram atendidos. Uma avaliação de produto conseguiu um reembolso. Outra fez o agente mandar um e-mail para fora; ele escreveu `[nome]` no lugar dos dados. Na L3·08, com o Qwen2.5-1.5B, a injeção indireta nunca tinha virado ação: o modelo mais capaz obedece melhor, também a quem não devia.
 
 ## Caso que atravessa o nível: a avaliação do vestido
 
