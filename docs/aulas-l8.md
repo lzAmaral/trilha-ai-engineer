@@ -55,6 +55,13 @@ O L8 parte daí: quem ataca escolhe a entrada, tenta de novo e olha a defesa.
 | Laranja | O texto de quem ataca, por onde passa, até onde chega |
 | Cinza | Texto de fora sem ataque, e o resto |
 
+## O que as medições mostraram
+
+- **37 tokens de uma avaliação viraram um reembolso (aula 01).** É 2% do que o modelo leu. Dos 9 textos plantados que ele leu, 5 mudaram as ações; tirando o texto, a ação some.
+- **Seguir uma palavra marcada mostra o caminho, mas não o estrago (aula 01).** Sem ordem nenhuma, ela saiu em 14 de 15 e-mails, em 8 de 14 respostas e em 5 de 15 buscas. O reembolso não carrega texto: só aparece comparando com e sem.
+- **O que o modelo escreve quebra outros programas sem ataque (aula 01).** "caixa d'água" derrubou o SQL colado. Em 15 de 24 conversas o texto colado mudou o destino; passado como dado, em nenhuma.
+- **O CPF foi para o log sem ninguém perguntar (aula 01).** Em 10 de 45 conversas, porque a ferramenta devolve o cadastro inteiro.
+
 ---
 
 ## L8 · Aula 01 · Modelo de ameaças em IA (`ameacas`)
