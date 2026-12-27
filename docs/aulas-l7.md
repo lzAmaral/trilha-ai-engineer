@@ -77,6 +77,9 @@ O L7 junta essas peças num sistema: corretores medidos, suite com gate, produç
 - **Com a receita do artigo, o MMLU não separou os dois modelos (aula 04).** Pela letra mais provável, 124 certas no 1.5B e 121 no 4B, de 200 (p = 0,78). Pedindo só a letra, 130 e 145; essa comparação foi feita depois de abrir a prova e só descreve.
 - **Trocar uma peça muda a ordem (aula 04).** Lendo o texto, o 4B cai para 60, porque 199 das 200 respostas param no teto de 64 tokens. Com a média por pergunta, ele passa à frente: 50,4% contra 43,7%.
 - **Da vantagem da melhor de 8 versões do prompt, 70% some em perguntas novas (aula 04).** Medido só no 1.5B, em 10.000 ensaios sorteados.
+- **Dez alternativas cobraram mais que o palpite só no 1.5B (aula 05).** De 4 para 10, o 1.5B foi de 48,3% para 26,3%: 11,7 pontos além do que o palpite explica (de 4,7 a 18,7). O 4B foi de 62,3% para 51,0%, e a sobra cabe no acaso.
+- **O MMLU-Pro nasceu com erro novo (aula 05).** Em 14 das 300 perguntas do recorte, uma alternativa acrescentada também está certa.
+- **Com a regra "errada tira ponto", quem se calou foi o 1.5B (aula 05).** Em 60 fatos, ele deixou 21 sem resposta: 16 eram erros e 5 eram acertos. O 4B não se calou nenhuma vez e errou 16.
 
 ---
 
