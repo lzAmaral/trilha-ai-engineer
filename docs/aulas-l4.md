@@ -64,6 +64,9 @@ Igual à do L2 e do L3: `uv` com venv na pasta da aula, SDK `openai` para chat e
 
 Antes de medir, as respostas das aulas 09 e 10 foram refeitas com os modelos baixados de novo: 59 de 59 iguais nas duas, em texto e em fontes. As respostas foram lidas pelo Claude, com a regra escrita antes; nenhuma pessoa conferiu.
 
+- **Citar não garante apoio (aula 12).** Pedido o número do trecho, 25 das 47 respostas citaram, sempre um trecho que existe; em 16 ele sustenta tudo. Com os trechos em outra ordem, 9 de 16 repetiram o número, e 5 seguiram o texto. O acerto não mudou (24 e 22, p = 0,69).
+- **O prompt rigoroso ensina a calar (aula 12).** Nas 30 perguntas sem resposta, a recusa certa foi de 14 para 26 (12 a 0). O custo foi calar em 3 das 32 que tinham a resposta no prompt, o limite escrito antes.
+- **O filtro segura o documento, não a resposta (aula 12).** Sem o documento interno, nenhuma das 18 respostas contou o que era da equipe (eram 8), e 8 erraram outra coisa. Tirar a política de 2025 levou de 13 para 15 certas em 28, o que cabe na sorte.
 - **O framework igualado não muda a resposta (aula 14).** Com os mesmos pedaços, prefixos, prompt e parâmetros, LlamaIndex e LangChain deram 59 de 59 textos idênticos ao código à mão.
 - **Os padrões de fábrica custaram acerto (aula 14).** De 47: 25 à mão, 16 no LlamaIndex e 13 no LangChain. A queda do LangChain passa no teste nas duas execuções; a do LlamaIndex fica no limite. Um padrão trocado por vez não mudou o placar (23 a 26).
 - **O prompt da aula 09 nega sem base (aula 14).** Nas 28 perguntas que os documentos não respondem, ele admitiu em 11; o do LlamaIndex, em 23.
